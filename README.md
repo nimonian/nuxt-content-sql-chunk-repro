@@ -33,3 +33,14 @@ return { queries: [sql], hash: valuesHash }
 }
 values[bigColumnIndex] = `${biggestColumn.slice(0, sliceIndex)}'`
 ```
+
+## This branch
+
+`fix/chunking-bailout` applies the fix as `patches/@nuxt+content+3.11.2.patch`,
+via `patch-package` in the `postinstall` script. `npm install` applies it
+automatically.
+
+```bash
+git checkout main                  # bug present
+git checkout fix/chunking-bailout  # patched, same content renders fine
+```

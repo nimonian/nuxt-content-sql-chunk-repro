@@ -1,0 +1,13 @@
+diff --git a/node_modules/@nuxt/content/dist/module.mjs b/node_modules/@nuxt/content/dist/module.mjs
+--- a/node_modules/@nuxt/content/dist/module.mjs
++++ b/node_modules/@nuxt/content/dist/module.mjs
+@@ -2450,6 +2450,9 @@
+   }
+   if (typeof biggestColumn === "string") {
+     let sliceIndex = getSliceIndex(biggestColumn, SLICE_SIZE);
++    if (sliceIndex >= biggestColumn.length) {
++      return { queries: [sql], hash: valuesHash };
++    }
+     values[bigColumnIndex] = `${biggestColumn.slice(0, sliceIndex)}'`;
+     index = 0;
+     const bigValueSliceWithHash = [...values.slice(0, -1), `'${valuesHash}-${sliceIndex}'`];
